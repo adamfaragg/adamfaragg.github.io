@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>adamfaragg_portfolio</title>
+<meta name="description" content="Portfolio of Adam Farag, architectural engineering student at The British University in Egypt. Main project: ADLAA, a palaeontology arts centre in Fayoum.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="You’re invited to dig. Adam Farag, portfolio">
+<meta property="og:description" content="There’s a whale buried under this portfolio. Five projects by an architectural engineering student, and a formal version if you’re in a hurry.">
+<meta property="og:url" content="https://adamfaragg.github.io/">
+<meta property="og:image" content="https://adamfaragg.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A whale skeleton in the sand, with the words You’re invited to dig.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<noscript><style>#door{position:relative!important;height:100vh}.stage{height:auto!important}.live,.hud,.pin{display:none!important}.flat-sheets{display:grid!important}.still{display:block!important}main{display:block!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#work">Skip the building and go to the project</a>
+<header class="top">
+  <a class="name" href="#home" data-name>Adam Farag</a>
+  <nav aria-label="Main"><button type="button" id="map">Projects</button><a href="#about" class="wideonly">About</a><a href="#contact" class="wideonly">Contact</a><a href="formal/index.html" data-other class="wideonly">Formal version</a><a href="formal/index.html" data-other class="slimonly">Formal</a><button type="button" data-lang lang="ar">العربية</button></nav>
+</header>
+
+<section id="door" aria-label="Choose how to visit">
+  <picture><source media="(max-aspect-ratio:19/20)" srcset="img/hero-t.webp"><img class="under" src="img/hero-w.webp" alt="ADLAA in its town, rendered from the 3D model"></picture>
+  <picture class="drawn"><source media="(max-aspect-ratio:19/20)" srcset="img/line-t.webp"><img src="img/line-w.webp" alt="The same view as a line drawing"></picture>
+  <i class="cutline" aria-hidden="true"></i>
+  <div class="doorhead"><p class="who"><span data-name>Adam Farag</span>, architectural engineering student</p><p class="welcome" data-welcome hidden></p><h1>There’s a whale buried under this portfolio.</h1><p class="justastart">This is just the start. More is still being uncovered.</p></div>
+  <a class="choice dive" id="dive" href="#dig"><b>Start digging</b><span>Five layers, five puzzles, one very old whale.</span></a>
+  <a class="choice formal" id="toformal" data-other href="formal/index.html"><b>Skip to the formal version</b><span>All the work, none of the sand. The whale will try not to take it personally.</span></a>
+</section>
+<script>if(/^#(?!to-).+/.test(location.hash))document.getElementById('door').hidden=true</script>
+<main id="home" data-view>
+  <section class="stage" id="stage" aria-label="ADLAA, as a building that cuts open">
+    <div class="live">
+      <canvas id="model" aria-hidden="true"></canvas>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="turn" id="turn" tabindex="0" role="application" aria-label="ADLAA in central Fayoum, rendered from the 3D model. Drag, or use the left and right arrow keys, to turn the view all the way round."></div>
+      <div class="panel hello" data-at="0">
+        <h1 data-name>Adam Farag</h1>
+        <p class="lead">Architectural engineering student</p>
+        <p class="hint2">Scroll to cut the building open, then keep digging. Something is buried under it.</p>
+      </div>
+      <div class="panel" data-at="1"><h2>First floor plan</h2><p>The white shell and its ribs are cut away. The library, classrooms and multipurpose hall are up here.</p></div>
+      <div class="panel" data-at="2"><h2>Ground floor plan</h2><p>Galleries, fossil lab and studios run along one spine. Press a name to stand inside the room.</p></div>
+      <div class="panel" data-at="3"><h2>Section S2</h2><p>Across the site: the fossil studios on the left, the sunken event hall on the right.</p></div>
+      <div class="panel" data-at="4"><h2>Section S1</h2><p>The long section, through the whole galleries spine, from the exit hall to the offices.</p></div>
+      <div class="panel" data-at="5"><h2>North-west elevation</h2><p>The street side. Layered walls, rib-like fins and one big gallery window.</p></div>
+      <div class="panel" data-at="6"><h2>South-west side</h2><p>Drawn from the 3D model, in the style of the posters.</p></div>
+      <div class="panel" data-at="7"><h2>South-east elevation</h2><p>The courtyard side, where visitors arrive.</p></div>
+      <div class="panel" data-at="8"><h2>North-east side</h2><p>Drawn from the 3D model, in the style of the posters.</p></div>
+      <div class="pins" id="pins"><button type="button" data-room="g1" data-s="-18.4" data-w="28">Gallery 1</button><button type="button" data-room="lab" data-s="-22.8" data-w="-0.3">Fossil lab</button><button type="button" data-room="hall" data-s="38" data-w="-31">Event hall</button></div>
+      <div class="tools">
+        <p class="hold2" id="hint" aria-hidden="true"><svg viewBox="0 0 74 40" width="74" height="40"><ellipse cx="37" cy="20" rx="33" ry="12"/><path d="M11 21l-7-1 3-7M63 21l7-1-3-7"/></svg><span>Hold and drag to look around</span></p>
+        <label class="knob" id="knob" hidden><input type="range" id="range" min="0" max="22" step="0.05" value="14" aria-label="Time of day"><output id="clock" for="range"></output></label>
+        <div class="dock" id="dock" role="group" aria-label="Explore the building"><button type="button" data-tool="turn" aria-pressed="true">Turn</button><button type="button" data-tool="sun" aria-pressed="false">Day and night</button><button type="button" data-tool="apart" aria-pressed="false">Pull apart</button><button type="button" data-tool="rooms">Step inside</button></div>
+      </div>
+      <div class="sheets" role="group" aria-label="Go to a drawing"></div>
+      <p class="from">Rendered from the 3D model. Streets © OpenStreetMap contributors, heights estimated.</p>
+    </div>
+    <div class="flat-sheets">
+      <div class="flat-title"><p class="big" data-name>Adam Farag</p><p class="lead">Architectural engineering student</p></div>
+      <figure><img src="img/hero-w.webp" alt="ADLAA in its town, from above" width="2200" height="1238"><figcaption>ADLAA, rendered from the 3D model. Streets © OpenStreetMap contributors, heights estimated.</figcaption></figure>
+      <figure><img src="img/draw-first.webp" alt="First floor plan" width="1701" height="1273" loading="lazy"><figcaption>First floor plan</figcaption></figure>
+      <figure><img src="img/draw-ground.webp" alt="Ground floor plan" width="1701" height="1126" loading="lazy"><figcaption>Ground floor plan</figcaption></figure>
+      <figure><img src="img/draw-section.webp" alt="Section S2" width="1701" height="430" loading="lazy"><figcaption>Section S2</figcaption></figure>
+      <figure><img src="img/draw-spine.webp" alt="Section S1" width="1701" height="374" loading="lazy"><figcaption>Section S1</figcaption></figure>
+      <figure><img src="img/draw-street.webp" alt="North-west elevation" width="1701" height="439" loading="lazy"><figcaption>North-west elevation</figcaption></figure>
+      <figure><img src="img/draw-elevation.webp" alt="South-east elevation" width="1701" height="400" loading="lazy"><figcaption>South-east elevation</figcaption></figure>
+      <figure><img src="img/draw-west.webp" alt="South-west side" width="2600" height="494" loading="lazy"><figcaption>South-west side, drawn from the 3D model</figcaption></figure>
+      <figure><img src="img/draw-east.webp" alt="North-east side" width="2600" height="494" loading="lazy"><figcaption>North-east side, drawn from the 3D model</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="fall w1" id="work" data-world="0" tabindex="-1" aria-label="ADLAA">
+    <div class="pin"><div class="rock" aria-hidden="true"></div>
+      <div class="start"><h2>Every project lies in a layer</h2><p>Five walls, five bones, one whale. Your light wakes the drawings hidden in the rock.</p><button type="button" class="pill hot" id="songbtn">Turn on the whale’s song</button></div>
+      <button type="button" class="inkbtn" data-src="img/big-section.webp" data-name="Section S2" aria-label="A drawing of ADLAA is hidden in this wall: Section S2"><span>Section S2, ADLAA</span></button>
+      <div class="over"><h2><a href="#adlaa">ADLAA</a></h2><p class="ar" lang="ar" dir="rtl">أضلاع</p><div class="tell"><p>A palaeontology arts centre in central Fayoum, Egypt, shaped by the whale skeletons of Wadi El-Hitan.</p><p class="note">Rendered from the 3D model.</p><p><a class="go" href="#adlaa">Open the project</a></p></div></div>
+    </div>
+    <img class="still" src="img/still-w1.webp" alt="ADLAA in low desert light, seen through a broken wall of sandstone" width="1600" height="900" loading="lazy">
+  </section>
+
+  <section class="play" id="p-sand" data-puzzle="sand" aria-label="Sand puzzle">
+    <div class="pin"><canvas aria-hidden="true"></canvas>
+      <div class="ask"><h2>Something is under the sand</h2><p>Brush it away.</p></div>
+      <button type="button" class="orb brushorb" aria-label="A brush. Use the arrow keys to sweep the sand away."></button>
+      <button type="button" class="pill showme">Show me</button>
+    </div>
+    <img class="still" src="img/bed-w.webp" alt="The skeleton of a whale in sandstone, beside the word ADLAA carved in Arabic" loading="lazy">
+  </section>
+
+  <section class="fall w2" id="l-working" data-world="1" tabindex="-1" aria-label="Working drawings">
+    <div class="pin"><div class="rock" aria-hidden="true"></div>
+      <button type="button" class="inkbtn" data-src="img/big-first.webp" data-name="First floor plan" aria-label="A drawing of ADLAA is hidden in this wall: First floor plan"><span>First floor plan, ADLAA</span></button>
+      <div class="over"><h2><a href="#working-drawings">Working drawings</a></h2><div class="tell"><p>A two-storey building, drawn from the whole section down to one door.</p><p><a class="go" href="#working-drawings">Open the drawings</a></p></div></div>
+    </div>
+    <img class="still" src="img/still-w2.webp" alt="The building of the working drawings in lines of light, behind a wall of dark rock" width="1600" height="900" loading="lazy">
+  </section>
+
+  <section class="play earth" id="p-cut" data-puzzle="cut" aria-label="Section puzzle">
+    <div class="pin"><canvas aria-hidden="true"></canvas>
+      <div class="ask"><h2>One room is missing from the plans</h2><p>Slide the section line.</p></div>
+      <button type="button" class="orb cutorb" aria-label="The section line. Drag it, or use the arrow keys, to move the cut."></button>
+      <button type="button" class="pill showme">Show me</button>
+    </div>
+    <img class="still" src="img/cut-still.webp" alt="The working drawings building cut open, with a lit room under its floor" loading="lazy">
+  </section>
+
+  <section class="fall w3" id="l-eagle" data-world="2" tabindex="-1" aria-label="Eagle Air">
+    <div class="pin"><div class="rock" aria-hidden="true"></div>
+      <button type="button" class="inkbtn" data-src="img/big-street.webp" data-name="North-west elevation" aria-label="A drawing of ADLAA is hidden in this wall: North-west elevation"><span>North-west elevation, ADLAA</span></button>
+      <div class="over"><h2><a href="#eagle-air">Eagle Air</a></h2><div class="tell"><p>A sportswear shop with a mini-sports terrace, designed during an internship at Talaat Mostafa Group.</p><p class="note">Image: concept visualisation.</p><p><a class="go" href="#eagle-air">Open the project</a></p></div></div>
+    </div>
+    <img class="still" src="img/still-w3.webp" alt="The Eagle Air terrace at night, seen through broken rock" width="1600" height="900" loading="lazy">
+  </section>
+
+  <section class="play" id="p-dusk" data-puzzle="dusk" aria-label="Night puzzle">
+    <div class="pin"><canvas aria-hidden="true"></canvas>
+      <div class="ask"><h2>Some things only show at night</h2><p>Pull the sun down.</p></div>
+      <button type="button" class="orb duskorb" aria-label="The sun. Drag it down, or use the arrow keys, until it is dark."></button>
+      <button type="button" class="pill showme">Show me</button>
+    </div>
+    <img class="still" src="img/eagle-night.webp" alt="The Eagle Air terrace at night" loading="lazy">
+  </section>
+
+  <section class="fall w4" id="l-light" data-world="3" tabindex="-1" aria-label="Light and shadow studies">
+    <div class="pin"><div class="rock" aria-hidden="true"></div>
+      <button type="button" class="inkbtn" data-src="img/big-spine.webp" data-name="Section S1" aria-label="A drawing of ADLAA is hidden in this wall: Section S1"><span>Section S1, ADLAA</span></button>
+      <div class="over"><h2><a href="#light-studies">Light and shadow studies</a></h2><div class="tell"><p>Handmade paper models that show what a surface does to daylight.</p><p class="note">A 3D scene built on the pattern of the shadow box.</p><p><a class="go" href="#light-studies">Open the studies</a></p></div></div>
+    </div>
+    <img class="still" src="img/still-w4.webp" alt="A white paper hall full of moving shadows, behind pale rock" width="1600" height="900" loading="lazy">
+  </section>
+
+  <section class="play" id="play" data-puzzle="light" aria-label="Light puzzle">
+    <div class="pin"><canvas aria-hidden="true"></canvas>
+      <div class="ask"><h2>Something is hiding in the light</h2><p>Move the sun.</p></div>
+      <button type="button" class="orb sunorb" aria-label="The sun. Drag it, or use the arrow keys, until the shadows join into one shape."></button>
+      <button type="button" class="pill showme">Show me</button>
+    </div>
+    <img class="still" src="img/still-shadow.webp" alt="Broken bones on threads, whose shadows join into one whale on a cave wall" loading="lazy">
+  </section>
+
+  <section class="fall w5" id="l-hand" data-world="4" tabindex="-1" aria-label="Hand drawings">
+    <div class="pin"><div class="rock" aria-hidden="true"></div>
+      <button type="button" class="inkbtn" data-src="img/big-elevation.webp" data-name="South-east elevation" aria-label="A drawing of ADLAA is hidden in this wall: South-east elevation"><span>South-east elevation, ADLAA</span></button>
+      <div class="over"><h2><a href="#hand-drawings">Hand drawings</a></h2><div class="tell"><p>Four sheets in pencil: the Mosque of Ibn Tulun, the Trevi Fountain, the dome at The British University in Egypt and the Arc de Triomphe.</p><p><a class="go" href="#hand-drawings">Open the drawings</a></p></div></div>
+    </div>
+    <img class="still" src="img/still-w5.webp" alt="Pencil drawings hanging like great sheets in a dark hall, behind broken rock" width="1600" height="900" loading="lazy">
+  </section>
+
+  <section class="play wet" id="p-step" data-puzzle="step" aria-label="Walk into the arcade drawing">
+    <div class="pin"><canvas aria-hidden="true"></canvas>
+      <div class="ask"><h2>Step into the drawing</h2><p>Hold to walk.</p></div>
+      <button type="button" class="orb walkorb" aria-label="Hold, or press the up arrow key, to walk forward."></button>
+      <button type="button" class="pill showme">Show me</button>
+    </div>
+    <img class="still" src="img/arcade.webp" alt="The arcade of the sketch as a real place" loading="lazy">
+  </section>
+
+  <section class="layer navy" id="deep"><div class="bg" aria-hidden="true"></div><p class="dig">Forty million years ago,<br>this was the floor of a sea.</p></section>
+
+  <section class="play end" id="end" aria-label="The whale">
+    <div class="pin">
+      <video id="film" muted playsinline preload="none" data-w="film/whale-w.mp4" data-t="film/whale-t.mp4" aria-label="The skeleton rises from the sea floor, swims over Fayoum and lies down along ADLAA, where its ribs become the ribs of the roof."></video>
+      <div class="ask" id="endask"><h2 id="endname">The bones are all here</h2><p><button type="button" class="pill hot" id="wakeup">Wake the whale</button></p></div>
+      <p class="hold" id="hold" hidden>Hold to swim faster</p>
+      <button type="button" class="pill" id="skip" hidden>Skip to the end</button>
+      <div class="ask fin" id="fin" hidden><h2 tabindex="-1">ADLAA is Arabic for ribs</h2><p>The whale that lay under the desert now rests over the roof.</p><p class="justastart">This is just the start. More is still being uncovered.</p><p class="files"><button type="button" class="pill" data-open="atlas">Open the map</button><button type="button" class="pill" data-open="ticket">Your ticket</button><a class="pill hot" href="#about">About Adam</a><a class="pill" href="Adam_Farag_Portfolio.pdf" download="Adam_Farag_Portfolio.pdf"><span>Download portfolio</span>&nbsp;<small>PDF, 5.9 MB</small></a><a class="pill" href="#contact">Contact</a><button type="button" class="pill" id="again">Watch again</button></p></div>
+    </div>
+    <img class="still" src="img/still-whale.webp" alt="The skeleton of a Basilosaurus lying over ADLAA, its ribs becoming the ribs of the roof" width="1280" height="720" loading="lazy">
+    <p class="stillticket"><button type="button" class="pill" data-open="ticket">Your ticket</button></p>
+  </section>
+</main>
+
+<aside class="hud" id="hud" aria-label="Your ticket"><p><b id="where"></b><span id="when"></span></p><i class="gauge" id="gauge"></i>
+  <svg id="tray" viewBox="0 0 190 46" width="190" height="46"><g data-part="tail"><path d="M8 13l9 8M17 21l-6 9M19 21h5M27 20h5M35 19h5"/></g><g data-part="spine"><path d="M43 18h5M51 17h5M59 16h5M67 15h5M75 15h5M83 15h5"/></g><g data-part="chest"><path d="M91 15h40M94 15c-5 8-5 14-1 19M101 15c-5 9-5 17 0 22M108 15c-5 10-4 18 1 23M115 15c-4 10-3 17 2 22M122 15c-3 8-2 14 3 19M129 15c-2 6-1 10 3 14"/></g><g data-part="flipper"><path d="M133 21l5 9M138 30l3 7M139 29l6 5"/></g><g data-part="skull"><path d="M135 16c5-7 13-8 19-4l29 7c2 1 1 2-1 2l-28 1M139 22l12 5 31-2M150 14.500a2 2 0 1 0 .01 0"/></g></svg>
+  <p class="got" id="got" role="status"></p><button type="button" id="ticketbtn">Ticket</button><button type="button" id="soundbtn" aria-pressed="false">Sound is off</button></aside>
+
+<main id="project" class="proj p-adlaa" data-view hidden>
+  <article>
+    <figure class="lead-img"><img class="full" src="img/aerial.webp" alt="Aerial view of ADLAA at sunset" width="2200" height="1239"><figcaption class="wrap">3D view, finished with AI rendering.</figcaption></figure>
+    <div class="wrap head">
+      <div class="title"><h1 tabindex="-1">ADLAA</h1><p lang="ar" dir="rtl">أضلاع</p></div>
+      <p class="say">Where the bones of time become art</p>
+      <dl><div><dt>Year</dt><dd>2026/2027</dd></div><div><dt>Type</dt><dd>Palaeontology arts centre with library</dd></div><div><dt>Location</dt><dd>Central Fayoum, Egypt</dd></div><div><dt>Role</dt><dd>Individual university project</dd></div></dl>
+    </div>
+    <section class="wrap idea"><h2>The concept</h2><div>
+      <p class="say">Forty million years ago, the Fayoum desert was the floor of the Tethys Sea. At Wadi El-Hitan, a UNESCO World Heritage Site since 2005, the skeletons of ancient whales still lie in the sand where they died.</p>
+      <p>I designed ADLAA, Arabic for “ribs”, as one of those skeletons being uncovered. The galleries are its spine, curved steel makes the ribs, and one pearl-white shell is the skin. The walls are layered like the rock that holds the fossils. Inside, visitors walk back through time, until they reach a full-size whale in the fossil court.</p></div>
+    </section>
+    <section class="wrap process"><h2>From skeleton to skin</h2>
+      <figure class="whole"><img src="img/con-skeleton-l.webp" alt="The skeleton of a Basilosaurus, seen from the side" width="2200" height="405" loading="lazy"><figcaption><b>The skeleton.</b> Basilosaurus isis lies in the sand of Wadi El-Hitan, 40 million years old.</figcaption></figure>
+        <div class="steps con">
+        <figure><img src="img/con-ribs-l.webp" alt="The steel ribs of ADLAA, standing alone" width="1400" height="424" loading="lazy"><figcaption><b>The ribs.</b> Its rib cage becomes the outline: bone-white steel ribs arch over the roof.</figcaption></figure>
+        <figure><img src="img/con-skin-l.webp" alt="ADLAA with its white shell over the ribs" width="1400" height="424" loading="lazy"><figcaption><b>The skin.</b> One seamless pearl-white shell wraps the centre like a bleached skeleton.</figcaption></figure>
+      </div>
+    </section>
+    <section class="wrap idea why"><h2>Why ribs</h2><div><p class="say">The brief asked for an arts centre with a library. I made it a palaeontology arts centre, so the building itself could be the first exhibit. Curved steel ribs hide under the shell and carry it. The twelve ribs you see above show that skeleton on the outside.</p><p class="say">I also kept the shell clear of the flat roof, so it shades the building while air moves underneath.</p></div></section>
+
+    <section class="figures"><dl class="wrap"><div><dd>8,833 m²</dd><dt>site area</dt></div><div><dd>4,366 m²</dd><dt>net floor area, on two levels</dt></div><div><dd>35%</dd><dt>of the site covered</dt></div><div><dd>250 + 4</dd><dt>auditorium seats and wheelchair spaces</dt></div></dl></section>
+
+
+    <section class="ages" id="ages" aria-label="Forty million years, from the whale to the roof">
+      <div class="agepin"><canvas id="agecv" aria-hidden="true"></canvas><picture id="agepic"><source media="(max-aspect-ratio: 95/100)" srcset="img/age-top-t.webp"><img src="img/age-top-w.webp" alt="ADLAA from above, with white ribs curving over its white roof" width="1800" height="1012" loading="lazy"></picture>
+        <div class="agewords"><h2>Forty million years, one drag</h2><p id="ageyear">40 million years ago</p><p id="agetext">A sea covers Fayoum, and Basilosaurus swims in it.</p></div>
+        <label class="agebar"><span>40 million years ago</span><input id="age" type="range" min="0" max="1000" value="0" aria-label="Move through time, from 40 million years ago to today" aria-valuetext="40 million years ago"><span>Today</span></label></div>
+    </section>
+
+    <section class="tint walkin"><div class="wrap"><h2>A walk back through time</h2><p class="under">Walk the visitor route from the plaza to the event hall. At every stop you can look all the way around.</p>
+      <button type="button" class="enter360" data-room="plaza"><img src="img/walk-in.webp" alt="Gallery 1, with the Basilosaurus skeleton hanging over a bed of sand" width="1800" height="860" loading="lazy"><span>Walk inside</span></button>
+      <ol class="walk" tabindex="0" aria-label="The visitor route, eight stops">
+        <li><button type="button" data-room="plaza">Arrival plaza</button><span>Today: the desert surface</span></li><li><button type="button" data-room="lobby">Lobby and café</button><span>Orientation</span></li><li><button type="button" data-room="g1">Gallery 1</button><span>About 40 million years ago: Whale Valley, with Basilosaurus and Dorudon</span></li><li><button type="button" data-room="g2">Gallery 2</button><span>About 33 million years ago: early primates and elephants</span></li><li><button type="button" data-room="g3">Gallery 3</button><span>Palaeo-art, bringing the bones to life</span></li><li><button type="button" data-room="lab">Fossil prep lab</button><span>Live: watch the scientists at work</span></li><li><button type="button" data-room="court">Fossil court</button><span>The dig, with a full-size whale cast</span></li><li><button type="button" data-room="hall">Event hall</button><span>Performance under the whale-back</span></li>
+      </ol></div>
+    </section>
+
+    <section class="wrap plans2"><div><h2>Zoning</h2><img src="img/zoning.webp" alt="Ground floor and first floor coloured by use" width="1300" height="884" loading="lazy">
+        <ul class="key"><li style="--k:#235f72"><b>Public</b> galleries, lobby, café, shop, event hall</li><li style="--k:#b99a63"><b>Semi-public</b> library, classrooms, studios, lab</li><li style="--k:#74655a"><b>Staff</b> administration, backstage</li><li style="--k:#948a83"><b>Service</b> stores, loading, plant, WCs</li><li style="--k:#262220"><b>Cores</b> stairs and lifts</li></ul></div>
+      <div><h2>Circulation</h2><img src="img/circulation.webp" alt="Routes for visitors, staff, service and vehicles" width="1300" height="884" loading="lazy">
+        <ul class="key"><li style="--k:#235f72"><b>Visitors</b> step-free, from the main gate to the event hall</li><li style="--k:#6b5a4d"><b>Staff</b> from the staff parking to the offices</li><li style="--k:#7b6e60"><b>Service</b> dashed, to the loading bay</li><li style="--k:#a3988c"><b>Vehicles</b> drop-off and parking</li><li style="--k:#5fa3b1"><b>Ramps</b> 1:12, and lifts</li></ul></div>
+    </section>
+
+    <section class="tint"><div class="wrap struct"><div><h2>Structure</h2>
+        <h3>Skin and exposed ribs</h3><p>A pearl-white seamless UHPC/GRC shell. Twelve tapered bone-white ribs arch over it on steel props.</p>
+        <h3>Steel sub-frame</h3><p>Hidden curved 350 mm steel ribs stand on stub posts from the column heads. CHS 168 struts carry the cladding.</p>
+        <h3>Concrete frame and slabs</h3><p>Galleries and offices use RC columns on a 6 m grid, with drop beams and flat slabs. The lobby and café have a 0.55 m waffle slab. Steel trusses 2 m deep span 21 m over the event hall.</p></div>
+      <img src="img/structure.webp" alt="Exploded drawing: shell and ribs, steel sub-frame, concrete frame" width="1701" height="1471" loading="lazy"></div>
+    </section>
+
+    <section class="wrap sun"><h2>Sun, wind and shade</h2>
+      <div class="plans2"><figure><img src="img/sun-section.webp" alt="Section showing the shell shading the glass in June and letting the December sun in" width="993" height="425" loading="lazy">
+          <ul class="key"><li style="--k:#b8935a"><b>21 June, noon</b> sun 84° high, and the glass is in shade</li><li style="--k:#1f5a6b"><b>21 December, noon</b> sun 37° high, and it reaches the gallery walk</li><li style="--k:#a08963"><b>Air</b> moving under the shell</li></ul></figure>
+        <figure><img src="img/sun-plan.webp" alt="Site plan with the sun paths and the north-west breeze" width="993" height="671" loading="lazy"><figcaption>Sun paths through the year, and the breeze from the north-west.</figcaption></figure></div>
+      <div class="trio"><div><h3>Shade</h3><p>The white shell stands clear of the roof as a ventilated sun shield. Its overhang is 2.5 m deep.</p></div><div><h3>Natural cooling</h3><p>Air moves through a gap of at least 0.6 m under the shell, and the breeze is cooled over the Tethys pool.</p></div><div><h3>Earth and light materials</h3><p>Rammed-earth and layered sandstone walls have a high thermal mass. The shell is thin and light-coloured, on hidden steel ribs.</p></div></div>
+    </section>
+
+    <section class="slide-sec"><div class="wrap"><h2>From model to render</h2><p>Drag the line. Both sides are seen from the same spot.</p></div>
+      <div class="slider" style="--x:50%">
+        <img src="img/aerial.webp" alt="The finished aerial view" width="2200" height="1239" loading="lazy">
+        <img class="over" src="img/aerial-model.webp" alt="The plain 3D model from the same camera" width="1600" height="901" loading="lazy">
+        <span class="bar" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="21" fill="#1f6273"/><path d="M18 15l-7 7 7 7M26 15l7 7-7 7" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+        <input type="range" min="0" max="100" step="0.5" value="50" aria-label="How much of the model to show">
+      </div>
+    </section>
+
+    <section class="wrap"><h2>Drawings</h2><p class="under">Press a drawing to open it larger.</p>
+      <div class="draws">
+        <button type="button" data-big="img/big-ground.webp"><img src="img/draw-ground.webp" alt="Ground floor plan with the landscape" width="1701" height="1126" loading="lazy"><span>Ground floor plan</span></button>
+        <button type="button" data-big="img/big-site.webp"><img src="img/draw-site.webp" alt="Site layout with the roofs" width="1701" height="1087" loading="lazy"><span>Site layout</span></button>
+        <button type="button" data-big="img/big-first.webp" class="wide"><img src="img/draw-first.webp" alt="First floor plan" width="1701" height="1273" loading="lazy"><span>First floor plan</span></button>
+        <button type="button" data-big="img/big-spine.webp" class="wide"><img src="img/draw-spine.webp" alt="Section S1 along the galleries" width="1701" height="374" loading="lazy"><span>Section S1, along the galleries</span></button>
+        <button type="button" data-big="img/big-section.webp" class="wide"><img src="img/draw-section.webp" alt="Section S2 through the studios and event hall" width="1701" height="430" loading="lazy"><span>Section S2, fossil studios and event hall</span></button>
+        <button type="button" data-big="img/big-street.webp" class="wide"><img src="img/draw-street.webp" alt="North-west elevation to the street" width="1701" height="439" loading="lazy"><span>North-west elevation, street</span></button>
+        <button type="button" data-big="img/big-elevation.webp" class="wide"><img src="img/draw-elevation.webp" alt="South-east elevation to the courtyard" width="1701" height="400" loading="lazy"><span>South-east elevation, courtyard</span></button>
+        <button type="button" data-big="img/big-west.webp" class="wide"><img src="img/draw-west.webp" alt="South-west elevation" width="1701" height="323" loading="lazy"><span>South-west elevation, drawn from the 3D model</span></button>
+        <button type="button" data-big="img/big-east.webp" class="wide"><img src="img/draw-east.webp" alt="North-east elevation" width="1701" height="323" loading="lazy"><span>North-east elevation, drawn from the 3D model</span></button>
+      </div>
+    </section>
+
+    <section class="finals">
+      <img class="full" src="img/dusk.webp" alt="Dusk: the glazed lobby and galleries glow under the white shell" width="1600" height="832" loading="lazy">
+      <div class="wrap shots">
+        <figure><img src="img/plaza.webp" alt="" width="1600" height="900" loading="lazy"><figcaption>Arrival plaza: the shell sweeps up into a prow over the glazed lobby.</figcaption></figure>
+        <figure><img src="img/path.webp" alt="" width="1600" height="900" loading="lazy"><figcaption>The shell bridges the stepped path between offices and galleries.</figcaption></figure>
+        <figure><img src="img/court.webp" alt="" width="1600" height="900" loading="lazy"><figcaption>Fossil court with the Basilosaurus cast, and the event building beyond.</figcaption></figure>
+        <figure><img src="img/event.webp" alt="" width="1600" height="900" loading="lazy"><figcaption>Event building: rammed-earth walls and curved entrance steps.</figcaption></figure>
+        <figure><img src="img/street-view.webp" alt="" width="1600" height="900" loading="lazy"><figcaption>Local street: bone-white fins and the thin roof edge.</figcaption></figure>
+        <figure><img src="img/apart.webp" alt="" width="1500" height="1700" loading="lazy"><figcaption>The model, taken apart floor by floor.</figcaption></figure>
+      </div>
+    </section>
+    <div class="wrap next"><a data-next href="#home"><span>Back to</span> the building</a></div>
+  </article>
+</main>
+
+<main id="working" class="proj p-clay" data-view hidden>
+  <article>
+    <div class="wrap head first">
+      <h1 tabindex="-1">Working drawings</h1>
+      <p class="say">A two-storey building, drawn from the whole section down to one door</p>
+      <dl><div><dt>Year</dt><dd>2026/2027</dd></div><div><dt>Course</dt><dd>Working Drawings (1)</dd></div><div><dt>Project</dt><dd>Main Building</dd></div><div><dt>School</dt><dd>The British University in Egypt</dd></div></dl>
+      <p class="under">Press any drawing to open it and zoom in on the notes.</p>
+    </div>
+    <section class="raise" id="raise" aria-label="The ground floor plan stands up and becomes the building"><div class="risepin"><img src="img/raise-end.webp" alt="The Main Building with its two floors, travertine corner, dark window frames and stair room on the roof" width="1280" height="720" loading="lazy"><canvas aria-hidden="true"></canvas>
+      <div class="risewords"><p data-from="0">The ground floor plan. Scroll, and it stands up.</p><p data-from="0.14">Walls rise from their own lines.</p><p data-from="0.40">The first floor follows, at +4.35 m.</p><p data-from="0.68">Then the roof, the stair room and the guard rail.</p><p data-from="0.90">Finished as the south elevation notes it: travertine, off-white paint and dark grey frames.</p></div></div></section>
+    <section class="wrap"><h2>The building</h2><p class="under">A lobby, a dining room, a kitchen and offices, with a stair room above the roof.</p>
+      <div class="lines stack"><button type="button" data-big="img/wd-big-aa.webp" data-near="3000"><img src="img/wd-aa.webp" alt="Long section through both floors and the foundations" width="1500" height="615" loading="lazy"><span>Section A-A, 1:100</span></button><button type="button" data-big="img/wd-big-bb.webp" data-near="3000"><img src="img/wd-bb.webp" alt="Cross section through the lobbies, staircase and entrance ramp" width="1500" height="948" loading="lazy"><span>Section B-B, 1:50</span></button><button type="button" data-big="img/wd-big-plan.webp" data-near="3000"><img src="img/wd-plan.webp" alt="Ground floor plan with dimensions and grid lines" width="1500" height="1035" loading="lazy"><span>Ground floor plan, 1:100</span></button><button type="button" data-big="img/wd-big-south.webp" data-near="3000"><img src="img/wd-south.webp" alt="South elevation with stone cladding around the entrance" width="1500" height="490" loading="lazy"><span>South elevation, 1:100</span></button></div>
+    </section>
+    <section class="wrap detail"><div class="lines"><button type="button" data-big="img/wd-big-stair.webp" data-near="3000"><img src="img/wd-stair.webp" alt="Section through the staircase: concrete flight, marble treads and steel balusters" width="1500" height="1230" loading="lazy"><span>Staircase, section A-A, 1:20</span></button></div>
+      <div><h2>The staircase</h2><p>A reinforced concrete stair in two flights. It climbs 3.90 m in 24 risers of 16.25 cm, with treads 28 cm deep.</p><p>The steps are marble. The handrail is varnished beech on painted steel balusters.</p>
+        <div class="lines"><button type="button" data-big="img/wd-big-stair-plan.webp" data-near="3000"><img src="img/wd-stair-plan.webp" alt="Plan of the staircase with its numbered risers" width="900" height="820" loading="lazy"><span>Stair plan, 1:20</span></button></div></div>
+    </section>
+    <section class="wrap"><div class="lines"><button type="button" data-big="img/wd-big-stair-sheet.webp" data-near="3000"><img src="img/wd-stair-sheet.webp" alt="All six staircase drawings on one sheet" width="1500" height="1281" loading="lazy"><span>All the staircase details: plan, section, elevation, balustrade, nosing and handrail bracket</span></button></div></section>
+    <section class="tint"><div class="wrap detail flip"><div><h2>The wooden door</h2><p>A single leaf in solid beech with four raised panels, 92 by 205 cm and 4.5 cm thick.</p><p>It hangs in a beech frame on three brass hinges, with a clear varnish.</p>
+        <div class="lines"><button type="button" data-big="img/wd-big-door-sheet.webp" data-near="3000"><img src="img/wd-door-sheet.webp" alt="All five door drawings on one sheet" width="1500" height="1320" loading="lazy"><span>All the door details, 1:10</span></button></div></div>
+      <div class="lines"><button type="button" data-big="img/wd-big-door.webp" data-near="3000"><img src="img/wd-door.webp" alt="Elevation of a wooden door with four raised panels" width="1500" height="1384" loading="lazy"><span>Door elevation, 1:10</span></button></div></div>
+    </section>
+    <div class="wrap next"><a data-next href="#home"><span>Back to</span> the building</a></div>
+  </article>
+</main>
+
+<main id="eagle" class="proj p-rock" data-view hidden>
+  <article>
+    <figure class="wrap top-img"><div class="slider" style="--x:50%">
+        <img src="img/eagle-night.webp" alt="The Eagle Air terrace at night" width="1376" height="768">
+        <img class="over" src="img/eagle-day.webp" alt="The same view of the terrace in daylight" width="1376" height="768">
+        <span class="bar" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="21" fill="#1f6273"/><path d="M18 15l-7 7 7 7M26 15l7 7-7 7" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+        <input type="range" min="0" max="100" step="0.5" value="50" aria-label="How much daylight to show">
+      </div><figcaption>Drag the line from day to night. Concept visualisations.</figcaption></figure>
+    <div class="wrap head">
+      <h1 tabindex="-1">Eagle Air</h1>
+      <p class="say">A sportswear shop with a mini-sports terrace</p>
+      <dl><div><dt>Year</dt><dd>2026</dd></div><div><dt>Type</dt><dd>Retail interior concept</dd></div><div><dt>Location</dt><dd>Street 12, El Rehab</dd></div><div><dt>Role</dt><dd>Internship project at Talaat Mostafa Group</dd></div></dl>
+    </div>
+    <section class="wrap idea"><h2>The idea</h2><div>
+      <p class="say">A shop for a sportswear brand for men, women and kids, built into an existing unit, with a terrace where people can play.</p>
+      <p>I measured the footprint from the project plans and checked it against the published net area. The match was exact.</p></div>
+    </section>
+    <section class="figures"><dl class="wrap"><div><dd>131 m²</dd><dt>indoors</dt></div><div><dd>116 m²</dd><dt>terrace</dt></div><div><dd>10</dd><dt>zones</dt></div><div><dd>4</dd><dt>sport stations</dt></div></dl></section>
+    <section class="tint"><div class="wrap"><h2>Inside and out</h2><p class="under">All images are concept visualisations.</p>
+      <div class="pair"><figure><img src="img/eagle-inside.webp" alt="Shop interior: mannequins on a central stand, clothes on both sides, arched fitting rooms behind" width="1264" height="843" loading="lazy"><figcaption>Interior feature wall</figcaption></figure><figure><img src="img/eagle-front.webp" alt="The Eagle Air storefront at night, with a court marked on the terrace" width="1127" height="614" loading="lazy"><figcaption>Storefront at night</figcaption></figure></div>
+      <div class="tiles">
+        <figure><img src="img/eagle-shoes.webp" alt="" width="900" height="769" loading="lazy"><figcaption>Footwear wall</figcaption></figure>
+        <figure><img src="img/eagle-sports.webp" alt="" width="900" height="600" loading="lazy"><figcaption>Team sports</figcaption></figure>
+        <figure><img src="img/eagle-bags.webp" alt="" width="900" height="600" loading="lazy"><figcaption>Accessories wall</figcaption></figure>
+        <figure><img src="img/eagle-basketball.webp" alt="" width="900" height="503" loading="lazy"><figcaption>Mini basketball</figcaption></figure>
+        <figure><img src="img/eagle-hockey.webp" alt="" width="900" height="506" loading="lazy"><figcaption>Mini hockey target</figcaption></figure>
+        <figure><img src="img/eagle-billiards.webp" alt="" width="900" height="506" loading="lazy"><figcaption>Mini billiards</figcaption></figure>
+      </div></div>
+    </section>
+    <section class="wrap"><h2>Materials and reuse</h2>
+      <div class="trio"><div><h3>Reuse</h3><p>The existing unit is kept and its facade is not touched.</p></div><div><h3>Light</h3><p>Concealed LED lighting, at a warm 2700 K.</p></div><div><h3>Finishes and fixtures</h3><p>Polished concrete, brushed steel and stone-tone plaster, with rubber sports flooring. Rails and pegboard hangers can be moved.</p></div></div>
+    </section>
+    <div class="wrap next"><a data-next href="#home"><span>Back to</span> the building</a></div>
+  </article>
+</main>
+
+<main id="light" class="proj p-sea" data-view hidden>
+  <article>
+    <div class="wrap head first">
+      <h1 tabindex="-1">Light and shadow studies</h1>
+      <p class="say">Two handmade studies of what a surface does to daylight</p>
+      <dl><div><dt>Course</dt><dd>Visual Design 1</dd></div><div><dt>Made of</dt><dd>Folded paper, and a cut screen</dd></div><div><dt>School</dt><dd>The British University in Egypt</dd></div></dl>
+    </div>
+    <section class="wrap study"><h2>Folded surface</h2><p class="under">The same paper relief at three hours. The shadow pattern changes each time, which is the idea behind self-shading facades.</p>
+      <div class="hours">
+        <figure><img src="img/fold-nine.webp" alt="Folded paper relief in purple, pink and grey, with long shadows behind it" width="456" height="608"><figcaption>9:00</figcaption></figure>
+        <figure><img src="img/fold-one.webp" alt="The same relief in flat, even light with almost no shadow" width="503" height="671"><figcaption>1:00</figcaption></figure>
+        <figure><img src="img/fold-five.webp" alt="The same relief with long shadows in front of it" width="456" height="608"><figcaption>5:00</figcaption></figure>
+      </div>
+    </section>
+    <section class="tint study"><div class="wrap"><div class="boxhead"><div><h2>Shadow box</h2><p class="under">A perforated screen with a pattern drawn from tree branches and roots. It softens the daylight while the space stays open.</p></div>
+        <figure><img src="img/box-d.webp" alt="The white box from outside, with leaf-shaped openings on one side and a net of branches on the other" width="1100" height="1009" loading="lazy"><figcaption>The box from outside</figcaption></figure></div>
+      <div class="hours box">
+        <figure><img src="img/box-a.webp" alt="Branch-shaped light falls on the floor and the right wall" width="975" height="1300" loading="lazy"><figcaption>Inside, the pattern reaches the floor</figcaption></figure>
+        <figure><img src="img/box-b.webp" alt="The branches in large shadows across the right wall" width="975" height="1300" loading="lazy"><figcaption>The branches grow across the wall</figcaption></figure>
+        <figure><img src="img/box-c.webp" alt="The same shadows, softer and further along the wall" width="975" height="1300" loading="lazy"><figcaption>The same corner in another light</figcaption></figure>
+      </div>
+      <p class="after">These first studies are where the shading in ADLAA began. <a class="go" href="#adlaa">Open ADLAA</a></p></div>
+    </section>
+    <div class="wrap next"><a data-next href="#home"><span>Back to</span> the building</a></div>
+  </article>
+</main>
+
+<main id="hand" class="proj p-navy2" data-view hidden>
+  <article>
+    <div class="wrap head first">
+      <h1 tabindex="-1">Hand drawings</h1>
+      <p class="say">Four sheets in pencil</p>
+      <p class="under">Press any sheet to open it larger.</p>
+    </div>
+    <section class="wrap"><h2>From the sketch to the place</h2><p class="under">Drag the line. On the left is the Mosque of Ibn Tulun, Cairo, as drawn, and on the right the same view, built in 3D from the drawing.</p>
+      <div class="slider sketch" style="--x:50%"><img src="img/arcade.webp" alt="The arcade built in 3D from the drawing: stone arches, timber beams and sunlight on the floor" width="815" height="1000" loading="lazy"><img class="over" src="img/hand-colonnade.webp" alt="The sketch of the Mosque of Ibn Tulun" width="815" height="1000" loading="lazy"><span class="bar" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="21" fill="#1f6273"/><path d="M18 15l-7 7 7 7M26 15l7 7-7 7" fill="none" stroke="#fff" stroke-width="2"/></svg></span><input type="range" min="0" max="100" step="0.5" value="50" aria-label="How much of the sketch to show"></div>
+    </section>
+    <section class="tint"><div class="wrap lines sixup"><button type="button" data-big="img/hand-big-facade.webp" data-near="2000"><img src="img/hand-facade.webp" alt="Pencil drawing of the Trevi Fountain in Rome" width="1400" height="916" loading="lazy"><span>Trevi Fountain, Rome</span></button><button type="button" data-big="img/hand-big-towers.webp" data-near="2000"><img src="img/hand-towers.webp" alt="Pencil perspective of the dome at The British University in Egypt, seen between two towers" width="1200" height="1062" loading="lazy"><span>The dome at The British University in Egypt</span></button><button type="button" data-big="img/hand-big-arc.webp" data-near="2000"><img src="img/hand-arc.webp" alt="Drawing of the Arc de Triomphe in perspective" width="1032" height="1100" loading="lazy"><span>Arc de Triomphe, Paris</span></button></div></section>
+    <div class="wrap next"><a data-next href="#home"><span>Back to</span> the building</a></div>
+  </article>
+</main>
+
+<main id="about" class="p-navy" data-view hidden>
+  <div class="wrap about">
+    <h1 tabindex="-1">About</h1>
+    <div>
+      <p class="say">I’m an architectural engineering student at The British University in Egypt. I’ve interned with a real estate developer, a contractor and an engineering consultancy. I’m especially interested in construction-focused design, technical detailing and building information modeling (BIM).</p>
+      <h2>Education</h2>
+      <ul class="cv"><li><div><h3>BSc (Hons) in Architectural Engineering</h3><span>Expected 2028</span></div><p>The British University in Egypt (BUE)</p></li></ul>
+      <h2>Experience</h2>
+      <ul class="cv">
+        <li><div><h3>Architecture intern</h3><span>16 to 31 Aug 2026</span></div><p>Talaat Mostafa Group (TMG)</p><p>Trained on the tender and construction package for the Street 12 mall in El Rehab, with site work. Worked on cladding research, live project drawing review and material specification. Designed a complete interior and outdoor concept for a 131 m² retail unit, delivered as a client-ready presentation.</p><p class="rated">Rated Excellent (90–100%) by the training supervisor.</p></li>
+        <li><div><h3>Site engineering intern</h3><span>Jun to Sep 2024</span></div><p>El-Ofoq for Contracting</p><p>Assisted in the rehabilitation of El Demerdash Hospital. Prepared and reviewed architectural and construction drawings in AutoCAD under the supervision of site engineers, and took part in quantity surveying and preparing the bill of quantities.</p></li>
+        <li><div><h3>Engineering intern</h3><span>Sep 2024</span></div><p>Engineering Consulting Bureau (ECB)</p><p>Assisted in reviewing architectural and engineering drawings, took part in site visits, and supported quantity surveying.</p></li>
+      </ul>
+      <h2>Software</h2>
+      <dl class="lev"><div><dt>AutoCAD</dt><dd>Advanced</dd></div><div><dt>SketchUp</dt><dd>Advanced</dd></div><div><dt>Microsoft Office</dt><dd>Advanced</dd></div><div><dt>Autodesk Revit</dt><dd>Beginner</dd></div><div><dt>Adobe Photoshop</dt><dd>Basic</dd></div></dl>
+      <h2>Languages</h2>
+      <dl class="lev"><div><dt>Arabic</dt><dd>Native</dd></div><div><dt>English</dt><dd>Fluent</dd></div><div><dt>German</dt><dd>Basic, 8 years at school</dd></div></dl>
+      <h2>Portfolio and resume</h2><p class="files"><a class="go" href="Adam_Farag_Portfolio.pdf" download="Adam_Farag_Portfolio.pdf"><span>Download portfolio</span><small>PDF, 5.9 MB</small></a><button class="go" type="button" data-big="img/resume.webp" data-label="Resume"><span>View the resume here</span></button><a class="go" href="Adam_Farag_Resume.pdf" target="_blank" rel="noopener">Open the resume, PDF</a></p>
+    </div>
+    <img class="photo" src="img/portrait.webp" alt="Adam Farag" width="464" height="580">
+  </div>
+</main>
+
+<footer id="contact"><div class="wrap"><h2>Contact</h2><div><p class="mail"><a href="mailto:adamfaragg1@gmail.com">adamfaragg1@gmail.com</a></p><p><a class="li" href="https://www.linkedin.com/in/adamfaragg">linkedin.com/in/adamfaragg</a></p><p><a class="dl" href="Adam_Farag_Portfolio.pdf" download="Adam_Farag_Portfolio.pdf"><span>Download portfolio</span><small>PDF, 5.9 MB</small></a></p></div></div></footer>
+
+<dialog id="atlas" aria-label="The map of the site: a whale skeleton, with a project in each part"><div class="whale"><picture><source media="(max-aspect-ratio:19/20)" srcset="img/map-t.webp"><img src="img/map-w.webp" alt="" width="1800" height="1012"></picture>
+  <a class="bone" data-part="skull" href="#adlaa" style="--wx:66.8%;--wy:15.6%;--ww:23.9%;--wh:20.2%;--tx:20.9%;--ty:6.0%;--tw:30.1%;--th:16.5%" aria-label="ADLAA"><i></i></a>
+  <a class="bone" data-part="spine" href="#working-drawings" style="--wx:3.9%;--wy:11.3%;--ww:67.0%;--wh:80.0%;--tx:16.8%;--ty:16.3%;--tw:59.4%;--th:63.9%" aria-label="Working drawings"><i></i></a>
+  <a class="bone" data-part="flipper" href="#eagle-air" style="--wx:44.3%;--wy:34.0%;--ww:19.3%;--wh:14.2%;--tx:56.9%;--ty:12.2%;--tw:23.4%;--th:13.1%" aria-label="Eagle Air"><i></i></a>
+  <a class="bone" data-part="chest" href="#light-studies" style="--wx:17.0%;--wy:13.8%;--ww:46.6%;--wh:29.6%;--tx:51.4%;--ty:15.7%;--tw:38.9%;--th:34.4%" aria-label="Light and shadow studies"><i></i></a>
+  <a class="bone" data-part="tail" href="#hand-drawings" style="--wx:37.6%;--wy:72.5%;--ww:52.8%;--wh:18.0%;--tx:20.7%;--ty:74.5%;--tw:59.5%;--th:17.9%" aria-label="Hand drawings"><i></i></a>
+  </div>
+  <div class="maplist"><h2>Every bone opens a project</h2><ul><li><a data-part="skull" href="#adlaa"><b>ADLAA</b><span>Palaeontology arts centre, 2026/2027</span></a></li><li><a data-part="spine" href="#working-drawings"><b>Working drawings</b><span>A two-storey building, 2026/2027</span></a></li><li><a data-part="flipper" href="#eagle-air"><b>Eagle Air</b><span>Shop concept, August 2026</span></a></li><li><a data-part="chest" href="#light-studies"><b>Light and shadow studies</b><span>Handmade models</span></a></li><li><a data-part="tail" href="#hand-drawings"><b>Hand drawings</b><span>Four sheets in pencil</span></a></li></ul>
+  <p class="mapfoot"><a class="way" href="#dig">Walk the full journey</a><a class="way" data-other href="formal/index.html">Formal version</a></p><p class="mapfoot"><a href="#about">About</a><a href="Adam_Farag_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="#contact">Contact</a></p></div>
+  <button type="button" class="pill" id="unmap">Close</button></dialog>
+
+<dialog id="ticket" aria-labelledby="tickettitle"><div class="ticketbox"><h2 id="tickettitle" tabindex="-1">Your ticket</h2><img id="ticketpic" alt="Museum ticket" width="1500" height="660">
+  <div class="signrow"><label class="field">Name on the ticket<input type="text" id="visitor" maxlength="24" autocomplete="off" placeholder="Your name"></label><button type="button" class="pill" id="sign" hidden>Sign the ticket</button></div>
+  <p class="signline" id="signline" hidden>Sign your name, and it stays in the history of this journey.</p>
+  <p class="note" id="ticketsay"></p><p class="files"><button type="button" class="pill hot" id="saveticket">Save the picture</button><button type="button" class="pill" id="savetall">Save it tall, for stories</button><button type="button" class="pill" id="again2">Collect again</button><button type="button" class="pill" id="unticket">Close</button></p></div></dialog>
+
+<dialog id="five" aria-labelledby="fivename"><div class="fivebox"><div class="fsheet">
+  <div class="fcol"><button type="button" class="fd" data-src="img/big-first.webp" data-name="First floor plan" style="--fx:-70vw;--fy:30vh;--fr:-24deg;--w:.15s"><img src="img/ink-first.webp" alt="First floor plan" width="1548" height="1169" loading="lazy"><span>First floor plan</span></button>
+    <div class="ftitle"><div><h2 id="fivename">ADLAA</h2><p>Two sections, one plan and two elevations</p><p>Palaeontology arts centre, central Fayoum, 2026/2027</p><p>Drawn by Adam Farag, found by you</p></div><canvas id="fiveseal" width="276" height="276" aria-hidden="true"></canvas></div></div>
+  <div class="fcol"><button type="button" class="fd" data-src="img/big-section.webp" data-name="Section S2" style="--fx:60vw;--fy:-50vh;--fr:18deg;--w:0s"><img src="img/ink-section.webp" alt="Section S2" width="1548" height="336" loading="lazy"><span>Section S2</span></button>
+    <button type="button" class="fd" data-src="img/big-spine.webp" data-name="Section S1" style="--fx:80vw;--fy:-6vh;--fr:-15deg;--w:.3s"><img src="img/ink-spine.webp" alt="Section S1" width="1548" height="272" loading="lazy"><span>Section S1</span></button>
+    <button type="button" class="fd" data-src="img/big-street.webp" data-name="North-west elevation" style="--fx:-60vw;--fy:46vh;--fr:14deg;--w:.45s"><img src="img/ink-street.webp" alt="North-west elevation" width="1548" height="398" loading="lazy"><span>North-west elevation</span></button>
+    <button type="button" class="fd" data-src="img/big-elevation.webp" data-name="South-east elevation" style="--fx:36vw;--fy:70vh;--fr:-20deg;--w:.6s"><img src="img/ink-elevation.webp" alt="South-east elevation" width="1548" height="392" loading="lazy"><span>South-east elevation</span></button></div></div>
+  <p class="files"><a class="pill hot" href="#adlaa" id="fivego">Open ADLAA</a><button type="button" class="pill" id="fiveticket">Your ticket, with a gold stamp</button><button type="button" class="pill" id="unfive">Close</button></p></div></dialog>
+
+<dialog id="room" aria-labelledby="roomname"><canvas id="roomcv" tabindex="0" role="application"></canvas><img id="roomimg" alt=""><p class="roomwait">Opening the room</p>
+  <div id="roomplan"><img src="img/draw-ground.webp" alt="" width="1701" height="1126" loading="lazy"><svg viewBox="0 0 1701 1126" aria-hidden="true"><polyline fill="none" stroke="#1f6273" stroke-width="9" points="795,850 640,880 571,745 515,628 560,570 572,512 640,500 690,466 760,430 711,376 800,420 880,440 905,640 1066,600 1220,735 1357,724"/><g id="youlook"><path d="M0 0L-95 -190A212 212 0 0 1 95 -190Z"/><circle r="26"/></g></svg><button type="button" data-stop="plaza" style="--x:46.74%;--y:75.49%" aria-label="Stop 1, Arrival plaza">1</button><button type="button" data-stop="lobby" style="--x:33.57%;--y:66.16%" aria-label="Stop 2, Lobby and café">2</button><button type="button" data-stop="g1" style="--x:30.28%;--y:55.77%" aria-label="Stop 3, Gallery 1">3</button><button type="button" data-stop="g2" style="--x:33.63%;--y:45.47%" aria-label="Stop 4, Gallery 2">4</button><button type="button" data-stop="g3" style="--x:40.56%;--y:41.39%" aria-label="Stop 5, Gallery 3">5</button><button type="button" data-stop="lab" style="--x:41.80%;--y:33.39%" aria-label="Stop 6, Fossil prep lab">6</button><button type="button" data-stop="court" style="--x:62.67%;--y:53.29%" aria-label="Stop 7, Fossil court">7</button><button type="button" data-stop="hall" style="--x:79.78%;--y:64.30%" aria-label="Stop 8, Event hall">8</button></div>
+  <div class="roombar"><div><p id="roomstep"></p><h2 id="roomname"></h2><p id="roomtext" aria-live="polite"></p><p class="note">Drag to look around. Rendered from the 3D model, with furniture added.</p></div><div id="roomnav"><button type="button" id="walkback">Back</button><button type="button" class="hot" id="walkon">Walk on</button><button type="button" id="leave">Leave</button></div></div></dialog>
+
+<dialog id="big" aria-label="Drawing"><div class="bar2"><p id="bigname"></p><button type="button" id="zoom">Zoom in</button><button type="button" id="shut">Close</button></div><div class="pan" id="pan" tabindex="0"><img id="bigimg" alt=""></div></dialog>
+
+<script src="js/welcome.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/shards.js"></script>
+<script src="js/ages.js"></script>
+<script src="js/reel.js"></script>
+<script src="js/raise.js"></script>
+<script src="js/building.js"></script>
+<script src="js/cuts-data.js"></script>
+<script src="js/sand.js"></script>
+<script src="js/cut.js"></script>
+<script src="js/dusk.js"></script>
+<script src="js/step.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ticket.js"></script>
+<script src="js/light.js"></script>
+<script src="js/pieces.js"></script><script src="js/deep.js"></script><script src="js/look.js"></script>
+<script src="js/journey.js"></script>
+<script src="js/lang.js"></script>
+</body>
+</html>
